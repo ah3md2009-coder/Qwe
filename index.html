@@ -227,6 +227,44 @@ body{background:var(--bg)}
 a{color:var(--gold2)}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* تحسين عرض المواقيت والتنبيه */
+.prayer-alert-settings{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0b1412}
+.prayer-alert-settings h3{margin:0 0 7px;color:var(--gold2);font-size:15px}
+.prayer-alert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.prayer-alert-grid label{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:9px;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:12px}
+.prayer-alert-grid input{width:68px;min-width:0;background:#121e1b;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px;text-align:center}
+.prayer-alert-settings input[type=file]{display:block;width:100%;margin:8px 0;color:var(--muted);font-size:12px}
+@media(max-width:380px){.prayer-alert-grid{grid-template-columns:1fr}}
+
+
+.adhan-setting-row{display:grid;grid-template-columns:74px minmax(0,1fr) 38px auto;align-items:center;gap:7px;padding:10px;border:1px solid var(--line,rgba(212,175,55,.22));border-radius:13px;background:rgba(255,255,255,.025)}
+.adhan-prayer-name{display:flex;flex-direction:column;gap:4px;min-width:0}
+.adhan-prayer-name b{font-weight:800;color:var(--gold2)}
+.adhan-prayer-name small{font-size:12px;color:var(--muted,#aaa);direction:ltr;text-align:right}
+.adhan-setting-row select{min-width:0;width:100%;padding:9px 7px;border-radius:9px;border:1px solid var(--line,rgba(212,175,55,.3));background:#111;color:var(--gold2);font-size:12px}
+.adhan-setting-row button{min-width:36px;padding:8px}
+.adhan-toggle{display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}
+.adhan-toggle input{accent-color:var(--gold2)}
+@media(max-width:390px){.adhan-setting-row{grid-template-columns:64px minmax(0,1fr) 34px}.adhan-toggle{grid-column:2/4;justify-self:end}}
+
+/* واجهة موحدة: وقت الصلاة واختيار الأذان في الصف نفسه */
+.prayer-integrated-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:0 2px 8px}
+#adhanPrayerSettings{gap:8px!important;margin-top:8px!important}
+.adhan-setting-row{display:grid;grid-template-columns:68px minmax(105px,1fr) 38px auto;align-items:center;gap:7px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(110deg,#111b18,#0b1412)}
+.adhan-prayer-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+.adhan-prayer-name b{font-size:13px;color:var(--text);white-space:nowrap}
+.adhan-prayer-name small{font-size:12px;color:var(--gold2);font-weight:800;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.adhan-setting-row select{width:100%;min-width:0;padding:8px 5px;border-radius:9px;border:1px solid var(--line);background:#121e1b;color:var(--gold2);font-size:12px}
+.adhan-setting-row button{min-width:36px;min-height:36px;padding:5px}
+.adhan-toggle{display:flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap;color:var(--muted)}
+.adhan-toggle input{accent-color:var(--gold2);width:15px;height:15px}
+@media(max-width:370px){
+ .adhan-setting-row{grid-template-columns:58px minmax(85px,1fr) 34px}
+ .adhan-toggle{grid-column:1/-1;justify-self:end}
+ .adhan-setting-row select{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -237,7 +275,7 @@ a{color:var(--gold2)}
 <main>
   <section class="hero">
     <h2>﴿ وَاذْكُر رَّبَّكَ كَثِيرًا ﴾</h2>
-    <p>منشورات إيمانية، آيات وتذكير بالخير. نسأل الله أن يجعل هذا العمل نافعًا ومباركًا.</p>
+    
     <div class="live-clock">
       <div><span class="clock-label">الوقت الآن</span><strong id="liveTime">--:--:--</strong></div>
       <div><span class="clock-label">التاريخ الميلادي</span><strong id="gregDate">--</strong></div>
@@ -257,17 +295,17 @@ a{color:var(--gold2)}
     <a class="tool-link channel-link" href="https://whatsapp.com/channel/0029VbDOaHmH5JLswm8ko33j" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2 2 3.5 4.5 4.5l1-1 2 1c-.3 1.3-1.2 2-2.5 2-3.7-.5-6.5-3.3-7-7 0-1.3.7-2.2 2-2.5l1 2z"/></svg><span>القناة</span></a>
   </nav>
   <section class="tool-section" id="tasbeeh">
-    <h2>📿 السبحة الإلكترونية</h2><p class="tool-muted">اختر الذكر وابدأ التسبيح، وسيُحفظ العدد على جهازك تلقائيًا.</p>
+    <h2>📿 السبحة الإلكترونية</h2>
     <div class="tool-row"><select id="dhikrChoice" aria-label="اختر الذكر"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>أستغفر الله</option><option>لا إله إلا الله</option><option>اللهم صل وسلم على نبينا محمد</option></select><select id="tasbeehGoal" aria-label="الهدف"><option value="33">هدف 33</option><option value="100">هدف 100</option><option value="0">بدون هدف</option></select></div>
     <div class="tasbeeh-count" id="tasbeehCount">0</div><button class="tasbeeh-main" id="tasbeehTap">سَبِّح</button><div class="tool-row" style="justify-content:center"><button class="secondary" id="tasbeehReset">تصفير العدد</button><button class="secondary" id="tasbeehSound">🔔 الصوت: مغلق</button></div><p class="tool-muted" id="tasbeehStatus" style="text-align:center">ابدأ بذكر الله</p>
   </section>
-  <section class="tool-section" id="quran"><h2>📖 المصحف الشريف</h2><div id="quranRead"><p class="tool-muted">اختر السورة التي تريد قراءتها من القرآن الكريم.</p><div id="surahList" class="surah-grid"></div><p class="tool-muted" style="font-size:11px;margin-top:12px">النص بالرسم العثماني من واجهة القرآن الكريم التابعة لمؤسسة القرآن الكريم (Quran Foundation)، ويُعرض كما يرد من المصدر دون تعديل. <a href="https://quran.foundation" target="_blank" rel="noopener">المصدر</a></p><div id="surahReader" hidden><div class="surah-reader-head"><button type="button" class="secondary" id="backToSurahs" aria-label="الرجوع لقائمة السور" title="رجوع" style="width:44px;height:44px;padding:0;font-size:25px;flex:0 0 44px">←</button><h3 id="surahTitle"></h3></div><div id="surahText" class="quran-verses" aria-live="polite"><div class="notice">جارٍ تحميل السورة…</div></div><p class="tool-muted" style="font-size:11px;text-align:center;padding:12px">النص العثماني من واجهة مؤسسة القرآن الكريم (Quran Foundation) — <a href="https://api-docs.quran.foundation/" target="_blank" rel="noopener">توثيق مصدر النص</a>.</p></div></div></section>
-  <section class="tool-section" id="quranListenSection"><h2>🎧 مكتبة الاستماع للقرآن</h2><p class="tool-muted">ابحث عن الشيخ، ثم اختر الرواية والسورة لتشغيل التلاوة.</p><div class="field"><input id="reciterSearch" type="search" placeholder="ابحث باسم الشيخ..." aria-label="ابحث باسم الشيخ"></div><div id="reciterStatus" class="tool-muted" role="status">جارٍ تحميل قائمة القراء…</div><div id="reciterList" class="reciter-grid"></div><div id="recitationPanel" hidden><div class="reciter-panel-head"><button type="button" class="secondary" id="backToReciters">← القراء</button><h3 id="selectedReciterName"></h3></div><div id="recitationChoices" class="recitation-choices"></div><div id="audioSurahList" class="surah-grid"></div></div><div id="quranUploadBox" class="post" hidden><label class="tool-muted" for="quranMp3">إضافة تلاوة MP3 (للمدير)</label><input id="quranMp3" type="file" accept="audio/mpeg,audio/mp3,.mp3" style="display:block;width:100%;margin:10px 0;color:var(--text)"><input id="quranAudioTitle" placeholder="اسم السورة والقارئ" maxlength="120" style="width:100%;padding:11px;border-radius:10px;background:#0b1412;color:white;border:1px solid var(--line)"><button id="quranUploadBtn" style="margin-top:10px">رفع التلاوة</button><div id="quranUploadStatus" class="status"></div></div></div></section>
+  <section class="tool-section" id="quran"><h2>📖 المصحف الشريف</h2><div id="quranRead"><div id="surahList" class="surah-grid"></div><div id="surahReader" hidden><div class="surah-reader-head"><button type="button" class="secondary" id="backToSurahs" aria-label="الرجوع لقائمة السور" title="رجوع" style="width:44px;height:44px;padding:0;font-size:25px;flex:0 0 44px">←</button><h3 id="surahTitle"></h3></div><div id="surahText" class="quran-verses" aria-live="polite"><div class="notice">جارٍ تحميل السورة…</div></div></div></div></section>
+  <section class="tool-section" id="quranListenSection"><h2>🎧 مكتبة الاستماع للقرآن</h2><div class="field"><input id="reciterSearch" type="search" placeholder="ابحث باسم الشيخ..." aria-label="ابحث باسم الشيخ"></div><div id="reciterStatus" class="tool-muted" role="status">جارٍ تحميل قائمة القراء…</div><div id="reciterList" class="reciter-grid"></div><div id="recitationPanel" hidden><div class="reciter-panel-head"><button type="button" class="secondary" id="backToReciters">← القراء</button><h3 id="selectedReciterName"></h3></div><div id="recitationChoices" class="recitation-choices"></div><div id="audioSurahList" class="surah-grid"></div></div><div id="quranUploadBox" class="post" hidden><label class="tool-muted" for="quranMp3">إضافة تلاوة MP3 (للمدير)</label><input id="quranMp3" type="file" accept="audio/mpeg,audio/mp3,.mp3" style="display:block;width:100%;margin:10px 0;color:var(--text)"><input id="quranAudioTitle" placeholder="اسم السورة والقارئ" maxlength="120" style="width:100%;padding:11px;border-radius:10px;background:#0b1412;color:white;border:1px solid var(--line)"><button id="quranUploadBtn" style="margin-top:10px">رفع التلاوة</button><div id="quranUploadStatus" class="status"></div></div></div></section>
   <section class="tool-section" id="adhkar">
     <div class="adhkar-app-hero">
       <div class="adhkar-app-top"><span class="adhkar-app-mark">۞</span><span class="adhkar-app-kicker">المُصْحَف · وَرْدُكَ اليومي</span></div>
       <h2>مكتبة الأذكار والأدعية</h2>
-      <p>أذكار يومك وليلتك مرتبة في أبواب واضحة، مع النص والتكرار والعداد والحفظ على جهازك.</p>
+      
       <div class="adhkar-hero-stats"><div><b id="adhkarCategoriesCount">22</b><small>بابًا</small></div><div><b id="adhkarTodayDone">0</b><small>تكرار اليوم</small></div><div><b id="adhkarFavCount">0</b><small>المفضلة</small></div></div>
     </div>
     <div class="adhkar-search-wrap"><span>⌕</span><input id="adhkarSearch" type="search" placeholder="ابحث عن ذكر أو باب..." autocomplete="off"><button type="button" id="clearAdhkarSearch" aria-label="مسح البحث">×</button></div>
@@ -278,7 +316,7 @@ a{color:var(--gold2)}
     <div class="adhkar-category-grid" id="adhkarCategoryGrid"></div>
     <div class="adhkar-detail" id="adhkarDetail" hidden>
       <div class="adhkar-detail-head"><button type="button" class="adhkar-back" id="adhkarBack">‹ رجوع للأبواب</button><span id="adhkarDetailMeta">أذكار وأدعية</span></div>
-      <div class="adhkar-detail-title"><div class="adhkar-detail-icon" id="adhkarDetailIcon">🌿</div><div><h3 id="adhkarDetailTitle">الأذكار</h3><p id="adhkarDetailDesc"></p></div></div>
+      <div class="adhkar-detail-title"><div class="adhkar-detail-icon" id="adhkarDetailIcon">🌿</div><div><h3 id="adhkarDetailTitle">الأذكار</h3></div></div>
       <div class="adhkar-detail-progress"><div><b id="adhkarDetailDone">0</b><span>من</span><b id="adhkarDetailTotal">0</b><small>تكرار مكتمل</small></div><div class="adhkar-progress-track"><i id="adhkarDetailFill"></i></div></div>
       <div class="adhkar-detail-tools"><span id="adhkarDetailCount">الأذكار</span><button type="button" id="resetAdhkarDetail">إعادة ضبط هذا الباب</button></div>
       <div class="adhkar-entries" id="adhkarEntries"></div>
@@ -287,29 +325,48 @@ a{color:var(--gold2)}
 
   <section class="tool-section" id="prayer">
     <h2>🕌 مواقيت الصلاة</h2>
-    <p class="tool-muted">تظهر مواقيت الصلاة تلقائيًا حسب موقعك، وتتحدث يوميًا عند توفر الإنترنت. عند انقطاع الإنترنت ستظهر آخر مواقيت محفوظة لهذا اليوم.</p>
+    
     <div class="post" style="margin:12px 0">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong style="color:var(--gold2)">مواقيت الصلاة اليوم</strong><span class="tool-muted" id="prayerDateLabel">--</span></div>
-      <div class="prayer-grid" id="prayerTimesGrid" style="margin-top:12px">
-        <div class="prayer-time"><b>الفجر</b><span>--:--</span></div><div class="prayer-time"><b>الشروق</b><span>--:--</span></div><div class="prayer-time"><b>الظهر</b><span>--:--</span></div><div class="prayer-time"><b>العصر</b><span>--:--</span></div><div class="prayer-time"><b>المغرب</b><span>--:--</span></div><div class="prayer-time"><b>العشاء</b><span>--:--</span></div>
+      <div class="prayer-integrated-heading" style="margin-top:14px">
+        <strong style="color:var(--gold2)">الصلاة · موعدها · صوت الأذان</strong>
+        <span class="tool-muted">كل صلاة في صف واحد</span>
       </div>
       <div class="tool-row" style="margin-top:12px;justify-content:space-between"><span class="tool-muted" id="prayerLocationStatus">جارٍ تحديد موقعك لعرض المواقيت تلقائيًا…</span><button type="button" id="refreshPrayerTimes">📍 تحديث الموقع والمواقيت</button></div>
       <div class="status" id="prayerTimesStatus" role="status"></div>
+      <div class="prayer-alert-settings">
+        <h3>🔊 الأذان التلقائي</h3>
+        
+        <div class="tool-row" style="align-items:center;gap:10px;flex-wrap:wrap">
+          <button type="button" id="enablePrayerAlerts">🔔 تفعيل صوت الأذان</button>
+          <button type="button" class="secondary" id="testAdhan">▶ تجربة أذان الظهر</button>
+        </div>
+        <div class="adhan-prayer-settings" id="adhanPrayerSettings" style="display:grid;gap:9px;margin-top:14px">
+          
+          <div class="adhan-setting-row" data-adhan-row="Fajr"><div class="adhan-prayer-name"><b>الفجر</b><small data-adhan-time="Fajr">--:--</small></div><select id="adhan-Fajr" data-adhan-select="Fajr" aria-label="صوت أذان الفجر"></select><button type="button" class="secondary" data-adhan-preview="Fajr" aria-label="تجربة أذان الفجر">▶</button><label class="adhan-toggle"><input type="checkbox" data-adhan-enabled="Fajr" checked> تشغيل</label></div>
+          <div class="adhan-setting-row" data-adhan-row="Dhuhr"><div class="adhan-prayer-name"><b>الظهر</b><small data-adhan-time="Dhuhr">--:--</small></div><select id="adhan-Dhuhr" data-adhan-select="Dhuhr" aria-label="صوت أذان الظهر"></select><button type="button" class="secondary" data-adhan-preview="Dhuhr" aria-label="تجربة أذان الظهر">▶</button><label class="adhan-toggle"><input type="checkbox" data-adhan-enabled="Dhuhr" checked> تشغيل</label></div>
+          <div class="adhan-setting-row" data-adhan-row="Asr"><div class="adhan-prayer-name"><b>العصر</b><small data-adhan-time="Asr">--:--</small></div><select id="adhan-Asr" data-adhan-select="Asr" aria-label="صوت أذان العصر"></select><button type="button" class="secondary" data-adhan-preview="Asr" aria-label="تجربة أذان العصر">▶</button><label class="adhan-toggle"><input type="checkbox" data-adhan-enabled="Asr" checked> تشغيل</label></div>
+          <div class="adhan-setting-row" data-adhan-row="Maghrib"><div class="adhan-prayer-name"><b>المغرب</b><small data-adhan-time="Maghrib">--:--</small></div><select id="adhan-Maghrib" data-adhan-select="Maghrib" aria-label="صوت أذان المغرب"></select><button type="button" class="secondary" data-adhan-preview="Maghrib" aria-label="تجربة أذان المغرب">▶</button><label class="adhan-toggle"><input type="checkbox" data-adhan-enabled="Maghrib" checked> تشغيل</label></div>
+          <div class="adhan-setting-row" data-adhan-row="Isha"><div class="adhan-prayer-name"><b>العشاء</b><small data-adhan-time="Isha">--:--</small></div><select id="adhan-Isha" data-adhan-select="Isha" aria-label="صوت أذان العشاء"></select><button type="button" class="secondary" data-adhan-preview="Isha" aria-label="تجربة أذان العشاء">▶</button><label class="adhan-toggle"><input type="checkbox" data-adhan-enabled="Isha" checked> تشغيل</label></div>
+        </div>
+        <div class="status" id="adhanStatus" role="status"></div>
+        
+      </div>
     </div>
   </section>
 
   <section class="tool-section" id="worship">
     <h2>📿 صلاتي وصيامي</h2>
-    <p class="tool-muted">مساحة مستقلة لمتابعة عبادتك اليومية. سجّل الصلاة بعد أدائها، وسجّل صيامك، وستُحفظ بياناتك على هذا الجهاز.</p>
+    
     <div class="post" style="margin:12px 0">
       <strong style="color:var(--gold2)">🕌 متابعة الصلوات الخمس</strong>
-      <p class="tool-muted">اضغط على الصلاة بعد أدائها لتسجيلها. يمكنك تعديل التسجيل في أي وقت.</p>
+      
       <div class="prayer-grid" id="prayerTrackerGrid" style="margin-top:12px"></div>
       <div class="tool-row" style="justify-content:space-between;margin-top:12px"><span class="tool-muted" id="prayerProgressText">أنجزت 0 من 5 صلوات</span><button type="button" class="secondary" id="resetPrayerTracker">إعادة ضبط اليوم</button></div>
     </div>
     <div class="post" style="margin:12px 0">
       <strong style="color:var(--gold2)">🌙 متابعة الصيام</strong>
-      <p class="tool-muted">سجّل صيامك لهذا اليوم، سواء كان صيام فرض أو نافلة.</p>
+      
       <div class="tool-row" style="margin-top:12px"><button type="button" id="fastingDone">✓ صمت اليوم</button><button type="button" class="secondary" id="fastingNotDone">لم أصم اليوم</button><span class="tool-muted" id="fastingStatus">لم يتم التسجيل بعد</span></div>
     </div>
   </section>
@@ -319,7 +376,7 @@ a{color:var(--gold2)}
     <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="البريد الإلكتروني"></div>
     <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
     <button id="loginBtn">تسجيل الدخول</button><div id="loginStatus" class="status"></div>
-    <p>الدخول متاح لحساب المدير المحدد في إعدادات Firebase فقط. لا تشارك كلمة المرور مع أي شخص.</p>
+    
   </section>
 
   <section id="adminPanel" class="admin-panel">
@@ -352,7 +409,7 @@ a{color:var(--gold2)}
       <div class="admin-actions"><button type="submit" id="saveBtn">نشر المنشور</button><button type="button" class="secondary" id="cancelEdit">إلغاء التعديل</button></div>
       <div id="adminStatus" class="status"></div>
     </form>
-    <p style="color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:0">يمكنك رفع الصور والفيديو والصوت من جهازك أو استخدام روابط مباشرة. الرفع من الجهاز يحتاج تفعيل Firebase Storage وضبط قواعده لحساب المدير.</p>
+    
   </section>
 
   <section id="homeFeed">
@@ -875,7 +932,7 @@ let adhkarCounts={};let adhkarFavs=[];try{adhkarCounts=JSON.parse(localStorage.g
 let activeAdhkar=null,showOnlyFavs=false;
 const adhkarToday=()=>new Date().toLocaleDateString('en-CA');
 function adhkarKey(cat,item){return adhkarToday()+"_"+cat.id+"_"+item.title}
-function renderAdhkarCategories(){const grid=$("adhkarCategoryGrid"),query=($("adhkarSearch").value||"").trim().toLowerCase();grid.replaceChildren();let shown=0;adhkarLibrary.forEach(cat=>{const hasFav=cat.items.some((it)=>adhkarFavs.includes(cat.id+"|"+it.title));const matches=(cat.title+" "+cat.desc+" "+cat.items.map(i=>i.title+" "+i.text).join(" ")).toLowerCase().includes(query);if((showOnlyFavs&&!hasFav)||!matches)return;shown++;const b=el("button","adhkar-category-card"),ico=el("span","cat-icon",cat.icon),title=el("strong","",cat.title),desc=el("small","",cat.items.length+" أذكار · "+cat.desc),arrow=el("span","cat-arrow","‹");b.type="button";b.append(ico,title,desc,arrow);b.onclick=()=>openAdhkarCategory(cat.id);grid.append(b)});if(!shown)grid.append(el("div","adhkar-no-results","لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى."));$("adhkarCategoriesCount").textContent=adhkarLibrary.length;$("adhkarFavCount").textContent=adhkarFavs.length;}
+function renderAdhkarCategories(){const grid=$("adhkarCategoryGrid"),query=($("adhkarSearch").value||"").trim().toLowerCase();grid.replaceChildren();let shown=0;adhkarLibrary.forEach(cat=>{const hasFav=cat.items.some((it)=>adhkarFavs.includes(cat.id+"|"+it.title));const matches=(cat.title+" "+cat.desc+" "+cat.items.map(i=>i.title+" "+i.text).join(" ")).toLowerCase().includes(query);if((showOnlyFavs&&!hasFav)||!matches)return;shown++;const b=el("button","adhkar-category-card"),ico=el("span","cat-icon",cat.icon),title=el("strong","",cat.title),desc=el("small","",cat.items.length+" أذكار"),arrow=el("span","cat-arrow","‹");b.type="button";b.append(ico,title,desc,arrow);b.onclick=()=>openAdhkarCategory(cat.id);grid.append(b)});if(!shown)grid.append(el("div","adhkar-no-results","لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى."));$("adhkarCategoriesCount").textContent=adhkarLibrary.length;$("adhkarFavCount").textContent=adhkarFavs.length;}
 function openAdhkarCategory(id){
   const category = adhkarLibrary.find(item => item.id === id);
   if (!category) return;
@@ -890,8 +947,8 @@ function openAdhkarCategory(id){
   $("adhkarDetail").hidden = false;
   $("adhkarDetailTitle").textContent = category.title || "الأذكار";
   $("adhkarDetailIcon").textContent = category.icon || "۞";
-  $("adhkarDetailDesc").textContent = category.desc || "";
-  $("adhkarDetailMeta").textContent = category.items.length + " أذكار في هذا الباب";
+  $("adhkarDetailDesc").textContent = "";
+  $("adhkarDetailMeta").textContent = "";
   renderAdhkarEntries();
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -918,7 +975,7 @@ $("adhkarTodayDone").textContent=Object.entries(adhkarCounts).filter(([k])=>k.st
 const surahNames=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
 const surahList=$("surahList"),surahReader=$("surahReader"),surahText=$("surahText");
 surahNames.forEach((name,index)=>{const b=el("button","surah-card"),num=el("span","surah-number",String(index+1)),info=el("span"),title=el("strong","",name),sub=el("small","",`السورة رقم ${index+1}`);b.type="button";info.append(title,sub);b.append(num,info);b.onclick=()=>openSurah(index+1,name);surahList.append(b)});
-async function openSurah(number,name){surahList.hidden=true;surahReader.hidden=false;$("surahTitle").textContent=`سورة ${name}`;surahText.replaceChildren(el("div","notice","جارٍ تحميل آيات السورة من المصدر الموثوق…"));window.scrollTo({top:0,behavior:"smooth"});try{const response=await fetch(`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${number}`);if(!response.ok)throw Error("network");const data=await response.json();const verses=data.verses||[];if(!verses.length)throw Error("empty");surahText.replaceChildren();verses.forEach((v,index)=>{if(!v.text_uthmani)throw Error("missing_text");const span=el("span","quran-verse",v.text_uthmani);const verseNo=Number(v.verse_number)||Number((v.verse_key||"").split(":")[1])||index+1;const marker=el("span","verse-number",String(verseNo));surahText.append(span,marker,document.createTextNode(" "))})}catch(e){surahText.replaceChildren(el("div","notice","تعذر تحميل النص القرآني من المصدر الموثوق الآن. تحقق من اتصال الإنترنت ثم ارجع لقائمة السور وحاول مرة أخرى."))}}
+async function openSurah(number,name){surahList.hidden=true;surahReader.hidden=false;$("surahTitle").textContent=`سورة ${name}`;surahText.replaceChildren(el("div","notice","جارٍ تحميل السورة…"));window.scrollTo({top:0,behavior:"smooth"});try{const response=await fetch(`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${number}`);if(!response.ok)throw Error("network");const data=await response.json();const verses=data.verses||[];if(!verses.length)throw Error("empty");surahText.replaceChildren();verses.forEach((v,index)=>{if(!v.text_uthmani)throw Error("missing_text");const span=el("span","quran-verse",v.text_uthmani);const verseNo=Number(v.verse_number)||Number((v.verse_key||"").split(":")[1])||index+1;const marker=el("span","verse-number",String(verseNo));surahText.append(span,marker,document.createTextNode(" "))})}catch(e){surahText.replaceChildren(el("div","notice","تعذر تحميل السورة. تحقق من اتصال الإنترنت وحاول مرة أخرى."))}}
 $("backToSurahs").onclick=()=>{surahReader.hidden=true;surahList.hidden=false;window.scrollTo({top:0,behavior:"smooth"})};
 
 // مكتبة القراء والتلاوات: بيانات القراء وروابط الصوت من MP3Quran API الرسمي.
@@ -1031,9 +1088,19 @@ $("quranUploadBtn").onclick=async()=>{const file=$("quranMp3").files[0],title=$(
  const saveRecord=r=>localStorage.setItem(recordKey(),JSON.stringify(r));
  const prayerTimesKey='almushaf_prayer_times_v1',locationKey='almushaf_prayer_location_v1';
  const displayDate=()=>{try{return new Intl.DateTimeFormat('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date())}catch{return dateKey()}};
+ function to12Hour(value){
+   const m=String(value||'').match(/(\d{1,2}):(\d{2})/);if(!m)return '--:--';
+   const d=new Date();d.setHours(Number(m[1]),Number(m[2]),0,0);
+   return new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit',hour12:true}).format(d);
+ }
+ function updateAdhanPrayerTimes(timings){
+   if(!timings)return;
+   Object.keys(prayerLabels).forEach(key=>{const el=document.querySelector('[data-adhan-time="'+key+'"]');if(el)el.textContent=to12Hour(timings[key]||'--:--')});
+ }
  function renderPrayerTimes(timings,updated){
    const grid=$p('prayerTimesGrid');grid.replaceChildren();
-   prayerNames.forEach(([key,label])=>{const card=document.createElement('div');card.className='prayer-time';const b=document.createElement('b');b.textContent=label;const time=document.createElement('span');time.textContent=String(timings[key]||'--:--').split(' ')[0];card.append(b,time);grid.append(card)});
+   prayerNames.forEach(([key,label])=>{const row=document.createElement('div');row.className='prayer-time';const b=document.createElement('b');b.textContent=label;const time=document.createElement('span');time.textContent=to12Hour(timings[key]);row.append(b,time);grid.append(row)});
+   updateAdhanPrayerTimes(timings);
    $p('prayerDateLabel').textContent=displayDate();
    if(updated)$p('prayerTimesStatus').textContent=updated;
  }
@@ -1081,6 +1148,81 @@ $("quranUploadBtn").onclick=async()=>{const file=$("quranMp3").files[0],title=$(
  }
  // تحديث تلقائي عند فتح قسم المواقيت، ثم كل ست ساعات أثناء تشغيل التطبيق.
  const prayerNav=document.querySelector('[data-view="prayer"]');if(prayerNav)prayerNav.addEventListener('click',()=>{try{const loc=JSON.parse(localStorage.getItem(locationKey)||'null');const cached=JSON.parse(localStorage.getItem(prayerTimesKey)||'null');if(loc&&(!cached||cached.date!==dateKey()||Date.now()-cached.updated>6*60*60*1000))fetchTimes(loc.lat,loc.lon).catch(()=>{})}catch{}});
+ // مكتبة تسجيلات الأذان الكاملة، مع تخصيص التسجيل لكل صلاة وحفظ الاختيارات محليًا.
+ const adhanLibrary={
+   mishary1:{name:'مشاري العفاسي — أذان 1',url:'https://cdn.aladhan.com/audio/adhans/a9.mp3'},
+   ahmad:{name:'أحمد النفيس',url:'https://cdn.aladhan.com/audio/adhans/a1.mp3'},
+   mustafa:{name:'حافظ مصطفى أوزجان — تركيا',url:'https://cdn.aladhan.com/audio/adhans/a2.mp3'},
+   misharyDubai:{name:'مشاري العفاسي — دبي',url:'https://cdn.aladhan.com/audio/adhans/a4.mp3'},
+   mishary2:{name:'مشاري العفاسي — أذان 2',url:'https://cdn.aladhan.com/audio/adhans/a7.mp3'},
+   mansour:{name:'منصور الزهراني',url:'https://cdn.aladhan.com/audio/adhans/a11-mansour-al-zahrani.mp3'},
+   sabah:{name:'صباح فخري — تسجيل 1985',url:'https://upload.wikimedia.org/wikipedia/commons/3/3e/Call_to_prayer_by_Sabah_Fakhry.mp3'},
+   dohaFajr:{name:'أذان الفجر — تسجيل الدوحة',url:'https://archive.org/download/adhan.recordings.from.doha.qatar/Adhan_Doha_Qatar_01_Fajr_Adhan.mp3',only:'Fajr'},
+   dohaDhuhr:{name:'أذان الظهر — تسجيل الدوحة',url:'https://archive.org/download/adhan.recordings.from.doha.qatar/Adhan_Doha_Qatar_02_Dhuhr_Adhan.mp3',only:'Dhuhr'},
+   dohaAsr:{name:'أذان العصر — تسجيل الدوحة',url:'https://archive.org/download/adhan.recordings.from.doha.qatar/Adhan_Doha_Qatar_03_Asr_Adhan.mp3',only:'Asr'},
+   dohaMaghrib:{name:'أذان المغرب — تسجيل الدوحة',url:'https://archive.org/download/adhan.recordings.from.doha.qatar/Adhan_Doha_Qatar_04_Maghrib_Adhan.mp3',only:'Maghrib'},
+   dohaIsha:{name:'أذان العشاء — تسجيل الدوحة',url:'https://archive.org/download/adhan.recordings.from.doha.qatar/Adhan_Doha_Qatar_05_Isha_Adhan.mp3',only:'Isha'}
+ };
+ const prayerLabels={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+ const adhanAudio=new Audio();adhanAudio.preload='none';adhanAudio.setAttribute('playsinline','');
+ let audioEnabled=localStorage.getItem('almushaf_adhan_enabled')==='yes';
+ const adhanPrefsKey='almushaf_adhan_preferences_v2';
+ function readAdhanPrefs(){try{return JSON.parse(localStorage.getItem(adhanPrefsKey)||'{}')}catch{return {}}}
+ function getAdhanPrefs(){const p=readAdhanPrefs();for(const k of Object.keys(prayerLabels)){if(!p[k])p[k]={source:'mishary1',enabled:true};if(!adhanLibrary[p[k].source])p[k].source='mishary1'}return p}
+ function saveAdhanPrefs(p){localStorage.setItem(adhanPrefsKey,JSON.stringify(p))}
+ function selectedSource(prayer){const p=getAdhanPrefs();return adhanLibrary[p[prayer]?.source]?.url||adhanLibrary.mishary1.url}
+ function prayerAdhan(key){adhanAudio.pause();adhanAudio.currentTime=0;adhanAudio.src=selectedSource(key);adhanAudio.load();return adhanAudio.play()}
+ function updateAdhanStatus(msg){$p('adhanStatus').textContent=msg}
+ function renderAdhanSettings(){
+   const prefs=getAdhanPrefs();
+   document.querySelectorAll('[data-adhan-select]').forEach(sel=>{
+     const prayer=sel.dataset.adhanSelect;sel.replaceChildren();
+     Object.entries(adhanLibrary).forEach(([src,item])=>{if(item.only&&item.only!==prayer)return;const opt=document.createElement('option');opt.value=src;opt.textContent=item.name;sel.append(opt)});
+     if(!sel.querySelector('option[value="'+prefs[prayer].source+'"]')){prefs[prayer].source='mishary1';saveAdhanPrefs(prefs)}
+     sel.value=prefs[prayer].source;
+     sel.addEventListener('change',()=>{const p=getAdhanPrefs();p[prayer].source=sel.value;saveAdhanPrefs(p);updateAdhanStatus('تم حفظ صوت أذان '+prayerLabels[prayer]+' على هذا الجهاز.')});
+   });
+   document.querySelectorAll('[data-adhan-enabled]').forEach(box=>{
+     const prayer=box.dataset.adhanEnabled;box.checked=prefs[prayer].enabled!==false;
+     box.addEventListener('change',()=>{const p=getAdhanPrefs();p[prayer].enabled=box.checked;saveAdhanPrefs(p);updateAdhanStatus(box.checked?'تم تشغيل أذان '+prayerLabels[prayer]+'.':'تم إيقاف أذان '+prayerLabels[prayer]+' فقط.')});
+   });
+   document.querySelectorAll('[data-adhan-preview]').forEach(btn=>btn.addEventListener('click',async()=>{
+     const prayer=btn.dataset.adhanPreview;
+     try{await prayerAdhan(prayer);updateAdhanStatus('تجربة تسجيل أذان '+prayerLabels[prayer]+'.')}
+     catch(e){updateAdhanStatus('تعذر تحميل التسجيل. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.')}
+   }));
+ }
+ renderAdhanSettings();
+ $p('enablePrayerAlerts').addEventListener('click',async()=>{
+   try{
+     adhanAudio.src=adhanLibrary.mishary1.url;adhanAudio.muted=true;
+     await adhanAudio.play();adhanAudio.pause();adhanAudio.currentTime=0;adhanAudio.muted=false;
+     audioEnabled=true;localStorage.setItem('almushaf_adhan_enabled','yes');
+     updateAdhanStatus('تم تفعيل صوت الأذان. راجع اختيار كل صلاة؛ التشغيل التلقائي أثناء عمل التطبيق.');
+   }catch(e){adhanAudio.muted=false;updateAdhanStatus('لم يسمح النظام بتفعيل الصوت. اضغط مرة أخرى وتأكد من اتصال الإنترنت ورفع صوت الجهاز.')}
+ });
+ $p('testAdhan').addEventListener('click',async()=>{
+   try{audioEnabled=true;localStorage.setItem('almushaf_adhan_enabled','yes');await prayerAdhan('Dhuhr');updateAdhanStatus('يتم تشغيل تسجيل أذان الظهر المختار للتجربة.')}
+   catch(e){updateAdhanStatus('تعذر تحميل الأذان. تحقق من اتصال الإنترنت ثم حاول مجددًا.')}
+ });
+ const firedKey='almushaf_prayer_alerts_fired';function fired(){try{return JSON.parse(localStorage.getItem(firedKey)||'{}')}catch{return {}}}
+ function clockMinutes(s){const m=String(s||'').match(/(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):null}
+ async function checkPrayerAlerts(){
+   const cached=(()=>{try{return JSON.parse(localStorage.getItem(prayerTimesKey)||'null')}catch{return null}})();
+   if(!cached||cached.date!==dateKey())return;
+   const now=new Date(),minute=now.getHours()*60+now.getMinutes(),done=fired(),today=dateKey();
+   for(const [key,label] of prayerNames.filter(x=>x[0]!=='Sunrise')){
+     const at=clockMinutes(cached.timings[key]);if(at===null)continue;
+     const stamp=today+'_'+key;
+     if(minute===at&&!done[stamp+'_adhan']){
+       done[stamp+'_adhan']=true;localStorage.setItem(firedKey,JSON.stringify(done));
+       if(audioEnabled&&getAdhanPrefs()[key]?.enabled!==false){prayerAdhan(key).then(()=>updateAdhanStatus('بدأ أذان '+label+'.')).catch(()=>updateAdhanStatus('حان وقت '+label+'، لكن تعذر تشغيل الصوت. افتح التطبيق وتحقق من الإنترنت.'));}
+       else{updateAdhanStatus('حان وقت '+label+'. اضغط «تفعيل صوت الأذان» للسماح بالتشغيل التلقائي في المرات القادمة.');}
+     }
+   }
+ }
+ setInterval(checkPrayerAlerts,5000);checkPrayerAlerts();
+ updateAdhanStatus(audioEnabled?'صوت الأذان مفعّل. وقت وصوت كل صلاة مستقلان ومحفوظان.':'اضغط «تفعيل صوت الأذان» مرة واحدة للسماح بالتشغيل التلقائي أثناء عمل التطبيق.');
  setInterval(()=>{const cached=(()=>{try{return JSON.parse(localStorage.getItem(prayerTimesKey)||'null')}catch{return null}})();if(cached&&cached.date!==dateKey()){const loc=cached.coords;if(loc)fetchTimes(loc.lat,loc.lon).catch(()=>{})}$p('prayerDateLabel').textContent=displayDate()},60000);
 })();
 
